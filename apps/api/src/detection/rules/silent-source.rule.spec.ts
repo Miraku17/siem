@@ -20,7 +20,7 @@ test('raises one alert for a source silent past the threshold, tied to its last 
   expect(await flagSilentSources(db, NOW)).toBe(1);
   const alerts = await db.alert.findMany();
   expect(alerts).toHaveLength(1);
-  expect(alerts[0]).toMatchObject({ ruleId: 'source-silent', eventId: last.id, severity: 'MEDIUM' });
+  expect(alerts[0]).toMatchObject({ ruleId: 'health.source_silent', eventId: last.id, severity: 'MEDIUM' });
   expect(alerts[0].title).toContain('bedrock-360');
 
   // Hourly runs during the same silence must not pile up alerts.

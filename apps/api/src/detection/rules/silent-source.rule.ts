@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 
-export const SILENT_RULE_ID = 'source-silent';
+export const SILENT_RULE_ID = 'health.source_silent';
 // Bedrock 360's longest normal quiet spell was 85 h (a Thu-night-to-Mon long
 // weekend); the outage this rule exists for ran 204 h. Four days sits between.
 export const SILENT_AFTER_MS = 96 * 3_600_000;
